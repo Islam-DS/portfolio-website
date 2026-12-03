@@ -55,12 +55,12 @@ export const volunteering: VolunteerItem[] = [
       },
       {
         src: "/images/volunteering/red-crescent-group.jpg",
-        alt: "Red Crescent unit members in front of the school building holding award plaques, faces blurred for privacy",
+        alt: "Red Crescent unit members in front of the school building holding award plaques; Mahbubul stands at the back in a navy sweater, the others' faces are blurred for privacy",
         caption: "Award day with fellow Red Crescent unit members",
       },
       {
         src: "/images/volunteering/red-crescent-award-pair.jpg",
-        alt: "Two Red Crescent unit members holding award plaques in the school grounds, faces blurred for privacy",
+        alt: "Mahbubul in a navy sweater with a fellow Red Crescent unit member, both holding award plaques in the school grounds; the other face is blurred for privacy",
         caption: "Award day at Govt. Laboratory High School",
       },
     ],
@@ -83,7 +83,7 @@ export const volunteering: VolunteerItem[] = [
     photos: [
       {
         src: "/images/volunteering/ecl-event.jpg",
-        alt: "Large group of English Club members and volunteers with event lanyards on a field, faces blurred for privacy",
+        alt: "Large group of English Club members and volunteers with event lanyards on a field; Mahbubul is smiling in the middle right, the others' faces are blurred for privacy",
         caption: "With the English Club team at an event",
       },
     ],
