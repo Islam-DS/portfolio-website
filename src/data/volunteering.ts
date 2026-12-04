@@ -35,15 +35,21 @@ export const volunteering: VolunteerItem[] = [
     ],
   },
   {
-    organization: "Red Crescent Society (Govt. Lab)",
-    role: "Parade Commander & Unit In-Charge",
-    period: "7 Jan 2017 – 4 Feb 2020",
+    organization: "Laboratorians Red Crescent Alumni Association (LRCAA)",
+    role: "Advisor Panel Member",
+    period: "7 Jan 2017 – Present",
     startYear: "2017",
-    endYear: "2020",
+    endYear: "Now",
     location: "Dhaka",
     summary:
-      "As a Parade Commander and Unit In-Charge, I led the national annual parade and received a prestigious award from the City Mayor for my leadership. I also dedicated two hours each week to training and mentoring junior members. Additionally, I am a certified Search and Rescue (SAR) professional, having completed specialized training through the Bangladesh Red Crescent Society and the American Red Cross.",
+      "I have been part of the Red Crescent at Government Laboratory High School since 2017: first as Parade Commander and Unit In-Charge of the school's Red Crescent team (2017–2020), then as a senior committee member of the same team (2020–2025), and now on the advisor panel of its alumni association, LRCAA. With the other advisors, I guide the juniors and help them run the organisation in a proper, organised way. Our work focuses on three things: first aid training for every student in the school, blood donation drives across Dhaka and beyond, and fundraising for emergency cases. As Parade Commander, I led the national annual parade and received a prestigious award from the City Mayor for my leadership, and I spent two hours each week training and mentoring junior members. I am also a certified Search and Rescue (SAR) professional, trained through the Bangladesh Red Crescent Society and the American Red Cross.",
     emphasis: [
+      "Parade Commander and Unit In-Charge",
+      "senior committee member",
+      "advisor panel",
+      "first aid training for every student in the school",
+      "blood donation drives across Dhaka and beyond",
+      "fundraising for emergency cases",
       "led the national annual parade",
       "received a prestigious award",
       "City Mayor",
@@ -53,8 +59,8 @@ export const volunteering: VolunteerItem[] = [
     photos: [
       {
         src: "/images/volunteering/red-crescent-award.jpg",
-        alt: "Glass award plaque from the Youth Red Crescent Unit of Government Laboratory High School, Dhaka, with the Red Crescent emblem",
-        caption: "Special honour award, Youth Red Crescent Unit, Govt. Laboratory High School",
+        alt: "Glass award plaque from the Red Crescent Unit of Government Laboratory High School, Dhaka, with the Red Crescent emblem",
+        caption: "Special honour award, Red Crescent Unit, Govt. Laboratory High School",
       },
       {
         src: "/images/volunteering/red-crescent-group.jpg",
