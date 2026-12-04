@@ -8,7 +8,7 @@ import { Project } from "@/data/projects";
  */
 export const projectOverrides: Record<string, Partial<Project>> = {
   retractionbench: {
-    title: "RetractionBench: Retracted Evidence in Medical RAG",
+    title: "RetractionBench: Superseded-Evidence Handling in Medical RAG",
     description:
       "Tests whether retrieval-augmented LLMs handle retracted medical evidence: 28 items screened from 71,540 records, 900 responses (3 models × 4 conditions × 3 seeds), blind hand labels, and pre-registered analyses. Even with the retraction notice in context, answers cited the retracted source in 166 of 209 responses (79%), and only 40 of 100 hand-labelled answers were correct.",
     tags: ["LLM Evaluation", "RAG", "Research Integrity"],
@@ -21,7 +21,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "Med_AI-bias-audit": {
     title: "Subgroup Bias & Failure-Mode Audit of a Chest X-ray Classifier",
     description:
-      "Trained a ConvNeXt-Tiny multi-label classifier on NIH ChestX-ray14, then audited where it fails rather than stopping at overall accuracy. It found 14 statistically significant subgroup AUROC gaps found across sex, age, and imaging view (e.g. Pneumothorax: 0.831 AUROC on PA view vs 0.680 on AP, p=0.002), with Equalized Odds fairness gaps, post-hoc calibration (temperature scaling), and Captum saliency maps explaining why. Archived on Zenodo (DOI 10.5281/zenodo.21753602).",
+      "Trained a ConvNeXt-Tiny multi-label classifier on NIH ChestX-ray14, then audited where it fails rather than stopping at overall accuracy. It found 14 reliable, statistically significant subgroup AUROC gaps across sex, age, and imaging view (e.g. Pneumothorax: 0.831 AUROC on PA view vs 0.680 on AP, p=0.002), with Equalized Odds fairness gaps, post-hoc calibration (temperature scaling), and Captum saliency maps explaining why. Archived on Zenodo (DOI 10.5281/zenodo.21753602).",
     tags: ["Fairness Audit", "Explainable AI", "Chest X-ray"],
     language: "Python",
     featured: true,
@@ -37,15 +37,15 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     ],
   },
   "pediatric-appendicitis-multimodal-ai": {
-    title: "Pediatric Appendicitis Multimodal AI",
+    title: "Pediatric Appendicitis: Multimodal AI and Label Circularity",
     description:
-      "Leakage-aware multimodal machine learning framework integrating clinical assessment, laboratory biomarkers, and ultrasound imaging for pediatric appendicitis diagnosis. The multimodal fusion model reached AUC 0.896, outperforming clinical-only (0.849) and image-only (0.756) baselines, with patient-level leakage prevention, calibration analysis, and decision curve analysis. Co-authored with Ainur Yerkos and Zhandos Buribayev.",
-    tags: ["Multimodal AI", "Medical AI", "Clinical ML"],
+      "A model that fuses ultrasound images (BiomedCLIP embeddings) with clinical and laboratory data on the public Regensburg pediatric appendicitis dataset reached a pooled AUC of 0.894, significantly above image-only (0.789) and clinical-only (0.855) models. Radiologist-recorded findings looked even better (0.935), but the dataset labels some patients using appendix diameter, one of those same findings. Without it, that model dropped to 0.790 while the multimodal model held at 0.890. A second leak sits in the images: 137 of 578 patients have caliper measurements burned into their ultrasound. Preprint on medRxiv, with Ainur Yerkos and Zholdas Buribayev.",
+    tags: ["Multimodal AI", "Benchmark Validity", "Pediatric Ultrasound"],
     language: "Jupyter Notebook",
-    image: "/images/projects/pediatric-appendicitis-roc.png",
+    image: "/images/projects/pediatric-appendicitis-circularity.png",
     imageAlt:
-      "ROC and precision-recall curves comparing clinical, image-only, and multimodal models for pediatric appendicitis diagnosis",
-    stat: "0.896 AUC, Multimodal Fusion",
+      "Diagram of the label rule for conservatively managed patients: appendix diameter feeds the radiologist-findings model, whose AUC falls from 0.934 to 0.790 when it is removed, while removing the Alvarado and PAS scores moves the multimodal AUC only from 0.894 to 0.890",
+    stat: "0.894 Pooled AUC, Multimodal",
   },
   "brca-singlecell-pam50": {
     title: "Single-Cell Breast Cancer PAM50 Subtype Classifier",
@@ -68,16 +68,31 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     imageAlt: "Homepage screenshot of the deployed EduMind Sentinel student wellness application",
   },
   GeneCpGFinder: {
-    title: "GeneCpGFinder",
+    title: "GeneCpGFinder: From a Gene to a DNA-Methylation Assay",
     description:
-      "An R package for instant lookup across 78,656 human genes from a local ENSEMBL BioMart database, with a pre-curated cancer-gene list. No internet connection is needed after install.",
-    tags: ["R Package", "Bioinformatics", "Genomics"],
+      "An R package and web app that takes a human gene or a cancer type all the way to a validated DNA-methylation assay. It reports tumour-vs-normal methylation for every 450K probe in 33 TCGA cancers (8,562 tumour and 749 normal samples), searches the genome for biomarkers with filters for blood background (liquid biopsy) and cancer-type specificity, builds marker panels, and designs MSP, qMSP and bisulfite-sequencing primers checked for primer-dimers, common SNPs and genome-wide specificity. Top TCGA markers held up in independent GEO cohorts (median AUC 0.951 in colorectal, 0.928 in prostate), and 19 of 21 markers used in clinical assays were recovered.",
+    tags: ["R Package", "DNA Methylation", "Liquid Biopsy"],
     language: "R",
+    image: "/images/projects/genecpgfinder-geo-validation.png",
+    imageAlt:
+      "Box plot of AUC in an independent colorectal cohort (GSE48684): random promoter probes centre near 0.5, while the top 50 TCGA markers and markers for early lesions sit near 0.95",
+    stat: "0.951 Median AUC in Independent Cohort",
     codeDemo: {
-      command: 'fast_gene_search("TP53")',
+      command: 'promoter_methylation(c("GSTP1", "APC"), cancer = "PRAD")',
       output:
-        "FAST: Found in DATABASE - TP53\nhgnc_symbol  chromosome_name  start_position  end_position\nTP53         chr17            7661779         7687546",
+        "   gene cancer            call n_hyper best_auc\n1 GSTP1   PRAD hypermethylated       3    0.937\n2   APC   PRAD hypermethylated      15    0.922",
     },
+  },
+  "arsenic-adaptive-testing": {
+    title: "Learning Where to Test: Adaptive Arsenic Testing of Tube Wells",
+    description:
+      "Arsenic-safe drinking water in Bangladesh depends on testing tube wells again and again, on limited budgets. This study replays testing campaigns, with walking time and field-kit error, on two surveys from Araihazar (6,595 and 46,976 wells). A policy that picks each next well by its expected gain per minute, updating a Gaussian-process arsenic map after every result, protected 61% and 53% more exposed households than door-to-door testing for the same effort, and cut the simulated cost per person protected from about US$0.6 to US$0.4. Submitted to Sustainability (MDPI), with Ainur Yerkos and Nadezhda Kunicina.",
+    tags: ["Public Health", "Gaussian Process", "Adaptive Sampling"],
+    language: "Python",
+    image: "/images/projects/arsenic-protected-households.png",
+    imageAlt:
+      "Line charts of exposed households protected over 20 field-team days: the Gaussian-process learning policy rises above the adaptive, static depth and door-to-door plans, close to the perfect-knowledge oracle",
+    stat: "61% More Households Protected",
   },
   Heart_Disease_Data: {
     title: "Heart Disease Detection",
@@ -138,7 +153,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     stat: "Pre-Registered Null Result",
   },
   "nematic-orientation-histopathology": {
-    title: "Anatomically Supervised Orientation-Tensor Learning in Histopathology",
+    title: "From Equivariance to Nematic Order in Histopathology",
     description:
       "A D8-equivariant network trained to predict glandular orientation in histopathology as a rank-2 nematic (Q-tensor) field, tested against a prospectively frozen evaluation protocol. Reports a negative/inconclusive result: the anatomical reference was not recovered, a finding that held up across five random seeds, a patient-disjoint split, five rotation-consistency metrics, and an external cross-dataset evaluation. Submitted to Symmetry (MDPI).",
     tags: ["Equivariant Networks", "Computational Pathology", "Negative Result"],

@@ -33,7 +33,7 @@ export const publications: Publication[] = [
   {
     title:
       "Multimodal Ultrasound and Clinical Data for Pediatric Appendicitis: Evaluating Label-Construction Circularity in the Regensburg Benchmark",
-    authors: "Md. Mahbubul Islam, Ainur Yerkos",
+    authors: "Md. Mahbubul Islam, Ainur Yerkos, Zholdas Buribayev",
     venue: "medRxiv",
     year: "2026",
     abstract:

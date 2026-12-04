@@ -22,13 +22,13 @@ const AREAS = [
     icon: Activity,
     title: "Health, genomic & signal data",
     evidence:
-      "Ultrasound + clinical fusion for pediatric appendicitis (AUC 0.896), EEG cognitive-state sensing, federated learning (IEEE AIEEE 2026), DNA-methylation age, and a review of 960 deconvolution studies.",
+      "Ultrasound + clinical fusion for pediatric appendicitis (pooled AUC 0.894) and the label leak behind its benchmark, EEG cognitive-state sensing, federated learning (IEEE AIEEE 2026), DNA-methylation age, and a review of 960 deconvolution studies.",
   },
   {
     icon: Globe2,
-    title: "Social & economic data",
+    title: "Social, economic & environmental data",
     evidence:
-      "Labour-force participation of migrant women across countries, built from ILOSTAT and the UN DESA International Migrant Stock.",
+      "Adaptive arsenic testing of Bangladesh tube wells (61% more households protected for the same effort), and labour-force participation of migrant women across countries from ILOSTAT and UN DESA.",
   },
 ];
 

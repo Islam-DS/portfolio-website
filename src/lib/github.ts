@@ -84,6 +84,7 @@ export async function getGitHubProjects(): Promise<Project[]> {
 
     return projects;
   } catch {
-    return fallbackProjects;
+    // Keep the snapshot in step with the curated text and images.
+    return fallbackProjects.map((p) => ({ ...p, ...projectOverrides[p.id] }));
   }
 }

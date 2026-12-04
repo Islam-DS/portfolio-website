@@ -17,7 +17,7 @@ export interface Project {
   image?: string;
   imageAlt?: string;
   /** A real headline number or finding pulled verbatim from the project's
-   * own description (e.g. "0.896 AUC") — never a separate invented claim.
+   * own description (e.g. "0.894 AUC") — never a separate invented claim.
    * Used as the pull-quote/stat card in the Projects Bento composition. */
   stat?: string;
   codeDemo?: { command: string; output: string };
@@ -37,15 +37,15 @@ export interface Project {
 export const fallbackProjects: Project[] = [
   {
     id: "pediatric-appendicitis-multimodal-ai",
-    title: "Pediatric Appendicitis Multimodal AI",
+    title: "Pediatric Appendicitis: Multimodal AI and Label Circularity",
     description:
-      "Leakage-aware multimodal machine learning framework integrating clinical assessment, laboratory biomarkers, and ultrasound imaging for pediatric appendicitis diagnosis. The multimodal fusion model reached AUC 0.896, outperforming clinical-only (0.849) and image-only (0.756) baselines, with patient-level leakage prevention, calibration analysis, and decision curve analysis. Co-authored with Ainur Yerkos and Zhandos Buribayev.",
+      "Multimodal ultrasound and clinical model for pediatric appendicitis (pooled AUC 0.894), and the label-construction circularity in the Regensburg benchmark. With Ainur Yerkos and Zholdas Buribayev.",
     tags: ["Multimodal AI", "Medical AI", "Clinical ML"],
     github: "https://github.com/Islam-DS/pediatric-appendicitis-multimodal-ai",
     language: "Jupyter Notebook",
     featured: true,
-    image: "/images/projects/pediatric-appendicitis-roc.png",
-    imageAlt: "ROC and precision-recall curves comparing clinical, image-only, and multimodal models for pediatric appendicitis diagnosis",
+    image: "/images/projects/pediatric-appendicitis-circularity.png",
+    imageAlt: "Diagram of how the dataset's label rule feeds appendix diameter and clinical scores back into the models",
   },
   {
     id: "brca-singlecell-pam50",
@@ -75,14 +75,14 @@ export const fallbackProjects: Project[] = [
     id: "GeneCpGFinder",
     title: "GeneCpGFinder",
     description:
-      "An R package for instant lookup across 78,656 human genes from a local ENSEMBL BioMart database, with a pre-curated cancer-gene list. No internet connection is needed after install.",
+      "An R package and web app that takes a human gene or a cancer type to a validated DNA-methylation assay: TCGA methylation in 33 cancers, biomarker search with liquid-biopsy filters, and primer design.",
     tags: ["R Package", "Bioinformatics", "Genomics"],
     github: "https://github.com/Islam-DS/GeneCpGFinder",
     language: "R",
     codeDemo: {
-      command: 'fast_gene_search("TP53")',
+      command: 'promoter_methylation(c("GSTP1", "APC"), cancer = "PRAD")',
       output:
-        "FAST: Found in DATABASE - TP53\nhgnc_symbol  chromosome_name  start_position  end_position\nTP53         chr17            7661779         7687546",
+        "   gene cancer            call n_hyper best_auc\n1 GSTP1   PRAD hypermethylated       3    0.937\n2   APC   PRAD hypermethylated      15    0.922",
     },
   },
   {

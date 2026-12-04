@@ -11,8 +11,10 @@ import { ProjectsSection } from "@/components/projects/ProjectsSection";
  */
 const FEATURED_IDS = [
   "retractionbench",
+  "arsenic-adaptive-testing",
   "Med_AI-bias-audit",
   "pediatric-appendicitis-multimodal-ai",
+  "GeneCpGFinder",
   "OpenClock",
   "Deconvolution-review",
   "nematic-orientation-histopathology",
