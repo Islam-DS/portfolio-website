@@ -87,7 +87,7 @@ export function Volunteering() {
           label="Volunteering"
           title="Giving back"
           emphasis="back"
-          description="Community service and student leadership in Dhaka, Bangladesh — since 2016."
+          description="Community service and student leadership in Dhaka, Bangladesh, since 2016."
         />
 
         <div ref={listRef} className="relative pl-10 md:pl-16">

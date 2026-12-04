@@ -58,7 +58,7 @@ export const publications: Publication[] = [
     venue: "Preprints.org (MDPI)",
     year: "2026",
     abstract:
-      "A review of Electronic Nose (E-nose) sensor technologies for non-invasive cancer detection via volatile organic compounds — covering sensor types (metal oxide semiconductor, conducting polymer, quartz crystal microbalance, surface acoustic wave, colorimetric, electrochemical), the biological basis of VOC production, and how machine learning and deep learning are used for preprocessing, feature extraction, and classification, with case studies in lung, breast, and kidney cancer.",
+      "A review of Electronic Nose (E-nose) sensor technologies for non-invasive cancer detection via volatile organic compounds. It covers sensor types (metal oxide semiconductor, conducting polymer, quartz crystal microbalance, surface acoustic wave, colorimetric, electrochemical), the biological basis of VOC production, and how machine learning and deep learning are used for preprocessing, feature extraction, and classification, with case studies in lung, breast, and kidney cancer.",
     tags: ["Cancer Diagnostics", "Electronic Nose", "Review"],
     doi: "10.20944/preprints202609.1158.v1",
     link: "https://doi.org/10.20944/preprints202609.1158.v1",

@@ -67,7 +67,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       ) : project.codeDemo ? (
         <TerminalPreview command={project.codeDemo.command} output={project.codeDemo.output} bare />
       ) : (
-        <PhotoPlaceholder label={`Add screenshot — ${project.title}`} aspect="aspect-[16/10]" bare />
+        <PhotoPlaceholder label={`Add screenshot: ${project.title}`} aspect="aspect-[16/10]" bare />
       )}
 
       <div className="flex flex-1 flex-col p-7 md:p-8">

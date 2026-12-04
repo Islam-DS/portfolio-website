@@ -12,10 +12,10 @@ export const education: EducationItem[] = [
   {
     institution: "Al-Farabi Kazakh National University",
     degree: "BSc in Data Science",
-    period: "2023 — Present",
+    period: "2023 – Present",
     location: "Almaty, Kazakhstan",
     highlights: [
-      "GPA 3.82 / 4.00 — Red Diploma candidate",
+      "GPA 3.82 / 4.00, Red Diploma candidate",
       "Kazakhstan Government Scholarship, fully funded",
       "180 / 240 ECTS · expected graduation 30 June 2027",
     ],
@@ -25,11 +25,11 @@ export const education: EducationItem[] = [
   {
     institution: "Government Laboratory High School",
     degree: "Secondary & Higher Secondary (SSC, HSC)",
-    period: "2019 — 2021",
+    period: "2019 – 2021",
     location: "Dhaka, Bangladesh",
     highlights: [
-      "SSC 2019 — GPA 5.00 / 5.00",
-      "HSC 2021 — GPA 5.00 / 5.00",
+      "SSC 2019: GPA 5.00 / 5.00",
+      "HSC 2021: GPA 5.00 / 5.00",
       "Leadership in Red Crescent Society and English Club",
     ],
     image: "/images/enhanced_school_images.gif",
@@ -59,17 +59,17 @@ export const coursework = [
 export const honours = [
   {
     title: "Kazakhstan Government Scholarship",
-    period: "Sep 2023 — Present",
+    period: "Sep 2023 – Present",
     detail: "Fully funded scholarship for the BSc in Data Science at Al-Farabi Kazakh National University.",
   },
   {
-    title: "ICCR Scholarship — Government of India",
+    title: "ICCR Scholarship, Government of India",
     period: "Awarded 2023",
     detail: "Fully funded; declined in favour of the Kazakhstan Government Scholarship.",
   },
   {
     title: "Mediterranean Machine Learning Summer School",
-    period: "8 — 12 Sep 2025",
+    period: "8 – 12 Sep 2025",
     detail: "Selected to attend, University of Split, Croatia.",
   },
 ];

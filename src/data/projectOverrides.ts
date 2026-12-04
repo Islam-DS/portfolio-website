@@ -21,7 +21,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "Med_AI-bias-audit": {
     title: "Subgroup Bias & Failure-Mode Audit of a Chest X-ray Classifier",
     description:
-      "Trained a ConvNeXt-Tiny multi-label classifier on NIH ChestX-ray14, then audited where it fails rather than stopping at overall accuracy — 14 statistically significant subgroup AUROC gaps found across sex, age, and imaging view (e.g. Pneumothorax: 0.831 AUROC on PA view vs 0.680 on AP, p=0.002), with Equalized Odds fairness gaps, post-hoc calibration (temperature scaling), and Captum saliency maps explaining why. Archived on Zenodo (DOI 10.5281/zenodo.21753602).",
+      "Trained a ConvNeXt-Tiny multi-label classifier on NIH ChestX-ray14, then audited where it fails rather than stopping at overall accuracy. It found 14 statistically significant subgroup AUROC gaps found across sex, age, and imaging view (e.g. Pneumothorax: 0.831 AUROC on PA view vs 0.680 on AP, p=0.002), with Equalized Odds fairness gaps, post-hoc calibration (temperature scaling), and Captum saliency maps explaining why. Archived on Zenodo (DOI 10.5281/zenodo.21753602).",
     tags: ["Fairness Audit", "Explainable AI", "Chest X-ray"],
     language: "Python",
     featured: true,
@@ -70,7 +70,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   GeneCpGFinder: {
     title: "GeneCpGFinder",
     description:
-      "An R package for instant lookup across 78,656 human genes from a local ENSEMBL BioMart database, with a pre-curated cancer-gene list — no internet connection required after install.",
+      "An R package for instant lookup across 78,656 human genes from a local ENSEMBL BioMart database, with a pre-curated cancer-gene list. No internet connection is needed after install.",
     tags: ["R Package", "Bioinformatics", "Genomics"],
     language: "R",
     codeDemo: {
@@ -82,7 +82,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   Heart_Disease_Data: {
     title: "Heart Disease Detection",
     description:
-      "Classical machine learning on the UCI heart-disease dataset (303 patients, 13 clinical features). Logistic Regression and Random Forest compared on accuracy, precision, recall, and F1 — Random Forest reached 82.0% accuracy and 0.853 F1 on the held-out test set.",
+      "Classical machine learning on the UCI heart-disease dataset (303 patients, 13 clinical features). Logistic Regression and Random Forest compared on accuracy, precision, recall, and F1. Random Forest reached 82.0% accuracy and 0.853 F1 on the held-out test set.",
     tags: ["Classical ML", "Healthcare", "Classification"],
     language: "Jupyter Notebook",
     image: "/images/projects/heart-disease-confusion-matrix.png",
@@ -100,7 +100,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   Genotype_Data_Analysis: {
     title: "Epigenetic Age Prediction from Breast Cancer DNA Methylation",
     description:
-      "Predicts patient age at diagnosis from DNA methylation (CpG beta values) and clinical metadata in TCGA breast cancer samples, using regularized regression to reduce high-dimensional methylation data to a predictive subset (R² = 0.871) — an epigenetic-clock approach relevant to aging and cancer research.",
+      "Predicts patient age at diagnosis from DNA methylation (CpG beta values) and clinical metadata in TCGA breast cancer samples, using regularized regression to reduce high-dimensional methylation data to a predictive subset (R² = 0.871). It is an epigenetic-clock approach relevant to aging and cancer research.",
     tags: ["Epigenetics", "DNA Methylation", "TCGA"],
     language: "Jupyter Notebook",
     image: "/images/projects/epigenetic-age-prediction.png",
@@ -130,7 +130,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "topognn-tnbc-recurrence": {
     title: "Topology-Augmented Graph Learning of TME Niches for TNBC Recurrence",
     description:
-      "A pre-registered, externally-validated study testing whether the spatial and topological organization of the tumor microenvironment improves triple-negative breast cancer recurrence prediction beyond cellular niche composition alone, benchmarked against the QUICHE spatial-niche baseline under a leakage-controlled protocol. Across 313 + 142 patients, topology added no gain over QUICHE niches (C-index 0.535 vs 0.511, p = 0.436) — reported as a pre-registered null result.",
+      "A pre-registered, externally-validated study testing whether the spatial and topological organization of the tumor microenvironment improves triple-negative breast cancer recurrence prediction beyond cellular niche composition alone, benchmarked against the QUICHE spatial-niche baseline under a leakage-controlled protocol. Across 313 + 142 patients, topology added no gain over QUICHE niches (C-index 0.535 vs 0.511, p = 0.436), reported as a pre-registered null result.",
     tags: ["Spatial Biology", "Graph Learning", "Oncology"],
     language: "Python",
     image: "/images/projects/topognn-spatial-organization.png",
@@ -140,7 +140,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "nematic-orientation-histopathology": {
     title: "Anatomically Supervised Orientation-Tensor Learning in Histopathology",
     description:
-      "A D8-equivariant network trained to predict glandular orientation in histopathology as a rank-2 nematic (Q-tensor) field, tested against a prospectively frozen evaluation protocol. Reports a negative/inconclusive result — the anatomical reference was not recovered, a finding that held up across five random seeds, a patient-disjoint split, five rotation-consistency metrics, and an external cross-dataset evaluation. Submitted to Symmetry (MDPI).",
+      "A D8-equivariant network trained to predict glandular orientation in histopathology as a rank-2 nematic (Q-tensor) field, tested against a prospectively frozen evaluation protocol. Reports a negative/inconclusive result: the anatomical reference was not recovered, a finding that held up across five random seeds, a patient-disjoint split, five rotation-consistency metrics, and an external cross-dataset evaluation. Submitted to Symmetry (MDPI).",
     tags: ["Equivariant Networks", "Computational Pathology", "Negative Result"],
     language: "Python",
     image: "/images/projects/nematic-pipeline-figure1.png",

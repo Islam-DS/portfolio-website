@@ -19,14 +19,17 @@ export interface VolunteerItem {
 export const volunteering: VolunteerItem[] = [
   {
     organization: "M.A.D (Making A Difference)",
-    role: "Member",
-    period: "4 Apr 2019 — Present",
+    role: "Member · Finance & Fundraising",
+    period: "4 Apr 2019 – Present",
     startYear: "2019",
     endYear: "Now",
     location: "Dhaka",
     summary:
-      "As a member of M.A.D. (Making A Difference), I support rural communities in Bangladesh through winter clothing drives, women's empowerment, blood donation campaigns, and flood relief. Our mission is simple: to stand with people in need and make a difference.",
+      "As a member of M.A.D. (Making A Difference), I look after our finances: I raise funds through my network and contacts in Bangladesh and abroad, and manage how they are distributed. The work runs all year round, as far as our funds allow, not only in disasters and emergencies. It supports rural communities in Bangladesh through winter clothing drives, women's empowerment, blood donation campaigns, and flood relief. Our mission is simple: to stand with people in need and make a difference.",
     emphasis: [
+      "I look after our finances",
+      "raise funds through my network and contacts in Bangladesh and abroad",
+      "all year round",
       "winter clothing drives, women's empowerment, blood donation campaigns, and flood relief",
       "to stand with people in need and make a difference.",
     ],
@@ -34,7 +37,7 @@ export const volunteering: VolunteerItem[] = [
   {
     organization: "Red Crescent Society (Govt. Lab)",
     role: "Parade Commander & Unit In-Charge",
-    period: "7 Jan 2017 — 4 Feb 2020",
+    period: "7 Jan 2017 – 4 Feb 2020",
     startYear: "2017",
     endYear: "2020",
     location: "Dhaka",
@@ -68,7 +71,7 @@ export const volunteering: VolunteerItem[] = [
   {
     organization: "English Club of The Laboratorians (E.C.L)",
     role: "Volunteer Manager & Executive Committee Member",
-    period: "7 Jan 2016 — 30 Apr 2019",
+    period: "7 Jan 2016 – 30 Apr 2019",
     startYear: "2016",
     endYear: "2019",
     location: "Dhaka",

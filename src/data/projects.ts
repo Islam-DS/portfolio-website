@@ -75,7 +75,7 @@ export const fallbackProjects: Project[] = [
     id: "GeneCpGFinder",
     title: "GeneCpGFinder",
     description:
-      "An R package for instant lookup across 78,656 human genes from a local ENSEMBL BioMart database, with a pre-curated cancer-gene list — no internet connection required after install.",
+      "An R package for instant lookup across 78,656 human genes from a local ENSEMBL BioMart database, with a pre-curated cancer-gene list. No internet connection is needed after install.",
     tags: ["R Package", "Bioinformatics", "Genomics"],
     github: "https://github.com/Islam-DS/GeneCpGFinder",
     language: "R",
@@ -89,7 +89,7 @@ export const fallbackProjects: Project[] = [
     id: "Heart_Disease_Data",
     title: "Heart Disease Detection",
     description:
-      "Classical machine learning on the UCI heart-disease dataset (303 patients, 13 clinical features). Logistic Regression and Random Forest compared on accuracy, precision, recall, and F1 — Random Forest reached 82.0% accuracy and 0.853 F1 on the held-out test set.",
+      "Classical machine learning on the UCI heart-disease dataset (303 patients, 13 clinical features). Logistic Regression and Random Forest compared on accuracy, precision, recall, and F1. Random Forest reached 82.0% accuracy and 0.853 F1 on the held-out test set.",
     tags: ["Classical ML", "Healthcare", "Classification"],
     github: "https://github.com/Islam-DS/Heart_Disease_Data",
     language: "Jupyter Notebook",
@@ -111,7 +111,7 @@ export const fallbackProjects: Project[] = [
     id: "Genotype_Data_Analysis",
     title: "Epigenetic Age Prediction from Breast Cancer DNA Methylation",
     description:
-      "Predicts patient age at diagnosis from DNA methylation (CpG beta values) and clinical metadata in TCGA breast cancer samples, using regularized regression to reduce high-dimensional methylation data to a predictive subset (R² = 0.871) — an epigenetic-clock approach relevant to aging and cancer research.",
+      "Predicts patient age at diagnosis from DNA methylation (CpG beta values) and clinical metadata in TCGA breast cancer samples, using regularized regression to reduce high-dimensional methylation data to a predictive subset (R² = 0.871). It is an epigenetic-clock approach relevant to aging and cancer research.",
     tags: ["Epigenetics", "DNA Methylation", "TCGA"],
     github: "https://github.com/Islam-DS/Genotype_Data_Analysis",
     language: "Jupyter Notebook",

@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Md. Mahbubul Islam",
   title: "Md. Mahbubul Islam | Data Science & Trustworthy Machine Learning",
   description:
-    "BSc Data Science student at Al-Farabi Kazakh National University (graduating June 2027) working on trustworthy machine learning across clinical, genomic, EEG and text data, including LLM and RAG evaluation. Seeking MSc research positions.",
+    "BSc Data Science student at Al-Farabi Kazakh National University (graduating June 2027) curious about the stories data tells and the mathematics that lets algorithms find them, across clinical, genomic, EEG, text and labour-market data, with a focus on trustworthy machine learning and LLM evaluation. Seeking MSc research positions.",
   url: "https://mahbubul-islam.vercel.app",
   author: "Md. Mahbubul Islam",
   role: "BSc Data Science Student | Machine Learning Researcher",
@@ -15,6 +15,9 @@ export const siteConfig = {
   orcid: "https://orcid.org/0009-0009-1910-1980",
   scholar: "https://scholar.google.com/citations?user=x4BocSYAAAAJ&hl=en",
   youtube: "https://www.youtube.com/@mahbubulislam9737",
+  /** Web3Forms access key for the contact form (from web3forms.com). It can
+   * only send mail to the owner's address, so it is safe in client code. */
+  web3formsKey: "",
   /** Public CV PDF under /public. Empty until a version without date of
    * birth and home address is provided — CV buttons stay hidden until then. */
   cv: "",
@@ -53,4 +56,5 @@ export const focusAreas = [
   "Medical AI",
   "Deep Learning",
   "Computational Biology",
+  "Social & Labour Data",
 ];

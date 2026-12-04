@@ -46,7 +46,7 @@ export function Contact() {
           variants={fadeInUp}
           className="section-label !text-white/70"
         >
-          06 — Contact
+          06 · Contact
         </motion.p>
 
         <RevealText
@@ -65,9 +65,9 @@ export function Contact() {
           variants={fadeInUp}
           className="mt-6 max-w-3xl text-body-lg text-white/75"
         >
-          I&apos;m graduating in June 2027 and looking for MSc research opportunities in data science and machine
-          learning — multimodal and signal data, health applications, and LLM evaluation, with models that hold up
-          under honest evaluation. Email is the best way to reach me.
+          I graduate in June 2027, and I&apos;m looking for an MSc research position in data science and machine
+          learning. If your group works with data that has a story worth finding, I&apos;d be glad to hear from
+          you. Email is the easiest way to reach me.
         </motion.p>
 
         <motion.div

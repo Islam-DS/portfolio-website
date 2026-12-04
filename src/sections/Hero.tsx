@@ -157,8 +157,8 @@ export function Hero() {
               researcher
             </p>
             <p className="mt-5 max-w-md text-body-lg leading-snug text-cinema-muted">
-              Machine learning on clinical, genomic, EEG, and text data, and
-              whether the result holds up.
+              Data has stories in it, and I enjoy digging them out with a bit
+              of maths. Then I check that the story is actually true.
             </p>
           </div>
 
@@ -292,7 +292,7 @@ export function Hero() {
       <div className="cinema-container-full relative z-10">
         <div className="flex items-center justify-center gap-3 border-t border-black/10 py-8 text-[21.6px] text-cinema-muted">
           <span className="h-1.5 w-1.5 rounded-full bg-cinema-blue" />
-          Currently — Research Assistant, Artificial Intelligence &amp; Robotics Laboratory
+          Currently: Research Assistant, Artificial Intelligence &amp; Robotics Laboratory
         </div>
       </div>
     </section>

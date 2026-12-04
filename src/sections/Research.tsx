@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Activity, Dna, MessageSquareText, ShieldCheck } from "lucide-react";
+import { Activity, Globe2, MessageSquareText, ShieldCheck } from "lucide-react";
 import { fadeInUp, staggerContainer, viewportOnce } from "@/lib/motion";
 
 /** Each area cites work that is on this site or in the CV — nothing aspirational. */
@@ -20,15 +20,15 @@ const AREAS = [
   },
   {
     icon: Activity,
-    title: "Multimodal & signal data",
+    title: "Health, genomic & signal data",
     evidence:
-      "Ultrasound + clinical fusion for pediatric appendicitis (AUC 0.896), EEG-based cognitive state sensing, and federated learning across heterogeneous data (IEEE AIEEE 2026).",
+      "Ultrasound + clinical fusion for pediatric appendicitis (AUC 0.896), EEG cognitive-state sensing, federated learning (IEEE AIEEE 2026), DNA-methylation age, and a review of 960 deconvolution studies.",
   },
   {
-    icon: Dna,
-    title: "Health & genomic data",
+    icon: Globe2,
+    title: "Social & economic data",
     evidence:
-      "DNA-methylation age prediction, EVOFLUx-based cancer evolution (TCGA-KIRC → CPTAC-CCRCC), and a bibliometric review of 960 cell-type deconvolution studies.",
+      "Labour-force participation of migrant women across countries, built from ILOSTAT and the UN DESA International Migrant Stock.",
   },
 ];
 
@@ -76,13 +76,15 @@ export function Research() {
           >
             <p className="section-label">Research interests</p>
             <h2 className="mt-6 font-display text-[44px] font-bold leading-[1.04] tracking-tight text-cinema-text md:text-[60px]">
-              Does the result{" "}
-              <em className="pr-[0.08em] font-serif font-normal italic tracking-normal text-cinema-gold">hold up?</em>
+              What is the data{" "}
+              <em className="pr-[0.08em] font-serif font-normal italic tracking-normal text-cinema-gold">trying to say?</em>
             </h2>
             <p className="mt-6 text-body-lg text-cinema-muted">
-              I build machine-learning models on real-world data — clinical, genomic, EEG signals, text, and labour
-              statistics — and I care
-              as much about whether a finding survives honest evaluation as about the finding itself.
+              A table of numbers can tell you something real about a patient, a tumour, a brain, or the people
+              working in a country. I still find that amazing. I find it just as amazing that a bit of maths, used
+              well, turns into an algorithm that can find that story. That&apos;s what makes me curious, and it&apos;s
+              why I keep at it. I also want the story to be true, so I test my results carefully before I trust
+              them.
             </p>
           </motion.div>
 

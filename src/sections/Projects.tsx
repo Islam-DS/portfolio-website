@@ -33,7 +33,7 @@ export async function Projects() {
           label="Projects"
           title="Selected research projects"
           emphasis="projects"
-          description="LLM evaluation, medical imaging, genomics, and spatial biology — each with its code on GitHub. Null and negative results are reported as they came out."
+          description="LLM evaluation, medical imaging, genomics, and spatial biology, each with its code on GitHub. Null and negative results are reported as they came out."
         />
       </div>
 
