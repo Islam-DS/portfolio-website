@@ -17,7 +17,7 @@ export const siteConfig = {
   youtube: "https://www.youtube.com/@mahbubulislam9737",
   /** Web3Forms access key for the contact form (from web3forms.com). It can
    * only send mail to the owner's address, so it is safe in client code. */
-  web3formsKey: "",
+  web3formsKey: "039d0e92-5e49-4ec5-8235-9d8cf86843b4",
   /** Public CV PDF under /public. Empty until a version without date of
    * birth and home address is provided — CV buttons stay hidden until then. */
   cv: "",
