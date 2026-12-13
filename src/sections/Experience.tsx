@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Building2, ChevronDown, MapPin } from "lucide-react";
-import { work, type WorkItem } from "@/data/journey";
+import { earlierWork, work, type WorkItem } from "@/data/journey";
 import { SectionWrapper } from "@/components/effects/SectionWrapper";
 import { CountUpNumber } from "@/components/effects/CountUpNumber";
 import { Emphasized } from "@/components/ui/Emphasized";
@@ -172,6 +172,10 @@ export function Experience() {
                 </div>
               );
             })}
+            <p className="px-2 text-[18px] leading-snug text-white/60">
+              Earlier: <span className="font-medium text-white/85">{earlierWork.title}</span>, {earlierWork.location} ·{" "}
+              <span className="whitespace-nowrap font-mono">{earlierWork.period}</span>
+            </p>
           </div>
 
           {/* Detail panel (lg) */}

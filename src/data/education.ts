@@ -12,12 +12,12 @@ export const education: EducationItem[] = [
   {
     institution: "Al-Farabi Kazakh National University",
     degree: "BSc in Data Science",
-    period: "2023 – Present",
+    period: "Sep 2023 – Jun 2027",
     location: "Almaty, Kazakhstan",
     highlights: [
       "GPA 3.82 / 4.00, Red Diploma candidate",
       "Kazakhstan Government Scholarship, fully funded",
-      "180 / 240 ECTS · expected graduation 30 June 2027",
+      "180 of 240 ECTS completed · graduation expected June 2027",
     ],
     badge: "International Scholar",
     image: "/images/enhanced_university_images.gif",
@@ -36,10 +36,10 @@ export const education: EducationItem[] = [
   },
 ];
 
-/** Courses completed, as listed in the CV. */
+/** Relevant coursework, as listed in the CV. */
 export const coursework = [
   "Machine Learning",
-  "Deep Learning",
+  "Deep Learning (in progress)",
   "Natural Language Processing",
   "Data Mining",
   "Feature Engineering",
@@ -52,8 +52,21 @@ export const coursework = [
   "Discrete Mathematics",
   "Database Theory",
   "Python",
-  "R",
+  "Predictive Analytics in R",
 ];
+
+/** Courses being taken this semester, from the CV. */
+export const currentCourses = {
+  term: "Fall 2026",
+  courses: [
+    "Computer Vision",
+    "Recommendation Systems",
+    "Business Analytics & Data Visualization",
+    "Internet Data Processing",
+    "Data Security",
+    "Applied Data Science Project",
+  ],
+};
 
 /** Honours, transcribed from the CV's "International achievements". */
 export const honours = [

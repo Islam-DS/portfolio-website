@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { Award, CalendarDays, GraduationCap, MapPin, Plane } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { coursework, education, honours } from "@/data/education";
+import { coursework, currentCourses, education, honours } from "@/data/education";
 import { siteConfig } from "@/data/site";
 import { SectionWrapper } from "@/components/effects/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -347,6 +347,10 @@ export function Education() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 font-mono text-[15.5px] uppercase tracking-[0.06em] text-cinema-gold">
+            Taking now · {currentCourses.term}
+          </p>
+          <p className="mt-2 text-[18.5px] leading-relaxed text-cinema-muted">{currentCourses.courses.join(" · ")}</p>
         </div>
         <div className="lg:col-span-6">
           <p className="section-label">Honours &amp; selection</p>

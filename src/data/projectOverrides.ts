@@ -86,7 +86,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "arsenic-adaptive-testing": {
     title: "Learning Where to Test: Adaptive Arsenic Testing of Tube Wells",
     description:
-      "Arsenic-safe drinking water in Bangladesh depends on testing tube wells again and again, on limited budgets. This study replays testing campaigns, with walking time and field-kit error, on two surveys from Araihazar (6,595 and 46,976 wells). A policy that picks each next well by its expected gain per minute, updating a Gaussian-process arsenic map after every result, protected 61% and 53% more exposed households than door-to-door testing for the same effort, and cut the simulated cost per person protected from about US$0.6 to US$0.4. Submitted to Sustainability (MDPI), with Ainur Yerkos and Nadezhda Kunicina.",
+      "Arsenic-safe drinking water in Bangladesh depends on testing tube wells again and again, on limited budgets. This study replays testing campaigns, with walking time and field-kit error, on two surveys from Araihazar (6,595 and 46,976 wells). A policy that picks each next well by its expected gain per minute, updating a Gaussian-process arsenic map after every result, protected 61% and 53% more exposed households than door-to-door testing for the same effort, and cut the simulated cost per person protected from about US$0.6 to US$0.4. Under review at Sustainability (MDPI), with Ainur Yerkos and Nadezhda Kunicina.",
     tags: ["Public Health", "Gaussian Process", "Adaptive Sampling"],
     language: "Python",
     image: "/images/projects/arsenic-protected-households.png",
@@ -155,7 +155,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "nematic-orientation-histopathology": {
     title: "From Equivariance to Nematic Order in Histopathology",
     description:
-      "A D8-equivariant network trained to predict glandular orientation in histopathology as a rank-2 nematic (Q-tensor) field, tested against a prospectively frozen evaluation protocol. Reports a negative/inconclusive result: the anatomical reference was not recovered, a finding that held up across five random seeds, a patient-disjoint split, five rotation-consistency metrics, and an external cross-dataset evaluation. Submitted to Symmetry (MDPI).",
+      "A D8-equivariant network trained to predict glandular orientation in histopathology as a rank-2 nematic (Q-tensor) field, tested against a prospectively frozen evaluation protocol. Reports a negative/inconclusive result: the anatomical reference was not recovered, a finding that held up across five random seeds, a patient-disjoint split, five rotation-consistency metrics, and an external cross-dataset evaluation. A related manuscript has been submitted to Machine Vision and Applications (Springer Nature).",
     tags: ["Equivariant Networks", "Computational Pathology", "Negative Result"],
     language: "Python",
     image: "/images/projects/nematic-pipeline-figure1.png",

@@ -51,7 +51,7 @@ const ONGOING = [
     title: "Cross-country differences in the labour force participation of migrant women",
     since: "In progress",
     detail:
-      "Do migrant women work or look for work as often as migrant men, and as often as women born in the same country? I am comparing these gaps across countries using ILOSTAT labour data and the UN DESA International Migrant Stock.",
+      "Do migrant women work or look for work as often as migrant men, and as often as women born in the same country? I am comparing these gaps across countries using ILOSTAT labour data and the UN DESA International Migrant Stock, in collaboration with Iğdır University, Türkiye.",
   },
 ];
 
