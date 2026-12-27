@@ -37,27 +37,27 @@ export interface Project {
 export const fallbackProjects: Project[] = [
   {
     id: "pediatric-appendicitis-multimodal-ai",
-    title: "Pediatric Appendicitis: Multimodal AI and Label Circularity",
+    title: "Pediatric Appendicitis: Multimodal AI and Label Leakage",
     description:
-      "Multimodal ultrasound and clinical model for pediatric appendicitis (pooled AUC 0.894), and the label-construction circularity in the Regensburg benchmark. With Ainur Yerkos and Zholdas Buribayev.",
-    tags: ["Multimodal AI", "Medical AI", "Clinical ML"],
+      "Ultrasound images and clinical data together for pediatric appendicitis (AUC 0.886 without the label-rule variables), and the label leakage behind earlier near-perfect scores on the Regensburg benchmark. With Ainur Yerkos and Zholdas Buribayev.",
+    tags: ["Multimodal AI", "Label Leakage", "Pediatric Ultrasound"],
     github: "https://github.com/Islam-DS/pediatric-appendicitis-multimodal-ai",
     language: "Jupyter Notebook",
     featured: true,
-    image: "/images/projects/pediatric-appendicitis-circularity.png",
-    imageAlt: "Diagram of how the dataset's label rule feeds appendix diameter and clinical scores back into the models",
+    image: "/images/projects/pediatric-appendicitis-v2-auc.png",
+    imageAlt: "Forest plot of AUC with 95% intervals for the multimodal, clinical-only, image-only and radiologist-findings models",
   },
   {
     id: "brca-singlecell-pam50",
-    title: "Single-Cell Breast Cancer PAM50 Subtype Classifier",
+    title: "Subtype or Patient? Auditing PAM50 Prediction from Single Cells",
     description:
-      "Predicts clinically important breast cancer molecular subtypes (Luminal A/B, HER2-enriched, Basal-like) from single-cell gene expression using a public epithelial cell atlas and an interpretable multiclass logistic regression model.",
-    tags: ["Oncology AI", "Single-Cell", "Interpretable ML"],
+      "A random split of cells gives 92% balanced accuracy for breast cancer subtype, yet 0.82 with shuffled labels, because the model recognises the patient. Split by patient, the score is 0.77 per tumour (39,070 cells, 110 patients).",
+    tags: ["Data Leakage Audit", "Single-Cell", "Breast Cancer"],
     github: "https://github.com/Islam-DS/brca-singlecell-pam50",
     language: "Jupyter Notebook",
     stars: 1,
-    image: "/images/projects/brca-pam50-umap.png",
-    imageAlt: "UMAP projection of single-cell breast cancer data colored by predicted PAM50 molecular subtype",
+    image: "/images/projects/brca-pam50-shortcut-audit.png",
+    imageAlt: "Bar and dot charts comparing a leaky cell-level split with a patient-level split, with real and shuffled labels",
   },
   {
     id: "EduMind-Sentinel",

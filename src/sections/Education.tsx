@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Award, CalendarDays, GraduationCap, MapPin, Plane } from "lucide-react";
+import { Award, CalendarDays, ExternalLink, GraduationCap, MapPin, Plane } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { coursework, currentCourses, education, honours } from "@/data/education";
+import { certifications, coursework, education, honours, recentCourses } from "@/data/education";
 import { siteConfig } from "@/data/site";
 import { SectionWrapper } from "@/components/effects/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -333,25 +333,32 @@ export function Education() {
         })}
       </div>
 
-      {/* Academic details: coursework and honours from the CV */}
-      <div className="cinema-container-full mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-6">
-          <p className="section-label">Relevant coursework</p>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {coursework.map((c) => (
-              <li
-                key={c}
-                className="rounded-full border border-black/15 bg-white/70 px-4 py-1.5 text-[18px] text-cinema-soft"
-              >
-                {c}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 font-mono text-[15.5px] uppercase tracking-[0.06em] text-cinema-gold">
-            Taking now · {currentCourses.term}
-          </p>
-          <p className="mt-2 text-[18.5px] leading-relaxed text-cinema-muted">{currentCourses.courses.join(" · ")}</p>
-        </div>
+      {/* Academic details: coursework with core texts, honours and
+          certificates, all from the CV */}
+      <div className="cinema-container-full mt-8">
+        <p className="section-label">Coursework &amp; core texts</p>
+        <ul className="mt-6 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+          {coursework.map((c) => (
+            <li key={c.course} className="flex gap-3.5 border-b border-black/10 py-4">
+              <span className="mt-[0.55em] h-2 w-2 shrink-0 rotate-45 bg-cinema-gold" />
+              <div>
+                <p className="font-display text-[20px] font-bold leading-tight tracking-tight text-cinema-text md:text-[21px]">
+                  {c.course}
+                </p>
+                <p className="mt-1 text-[18px] leading-snug text-cinema-muted">
+                  <span className="font-serif italic text-cinema-soft">{c.text}</span> · {c.authors}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 font-mono text-[15.5px] uppercase tracking-[0.06em] text-cinema-gold">
+          Completed in {recentCourses.term} · {recentCourses.note}
+        </p>
+        <p className="mt-2 text-[18.5px] leading-relaxed text-cinema-muted">{recentCourses.courses.join(" · ")}</p>
+      </div>
+
+      <div className="cinema-container-full mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <p className="section-label">Honours &amp; selection</p>
           <ul className="mt-6 space-y-4">
@@ -370,6 +377,33 @@ export function Education() {
                   <p className="mt-1 font-mono text-[15.5px] uppercase tracking-[0.06em] text-cinema-gold">{h.period}</p>
                   <p className="mt-2 text-[18.5px] leading-snug text-cinema-muted">{h.detail}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:col-span-6">
+          <p className="section-label">Certificates</p>
+          <ul className="mt-6 divide-y divide-black/10 rounded-[22px] border border-black/10 bg-cinema-elevated px-5 shadow-cinema md:px-6">
+            {certifications.map((c) => (
+              <li key={c.title}>
+                <a
+                  href={c.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-4 py-4"
+                >
+                  <span>
+                    <span className="block font-display text-[20px] font-bold leading-tight tracking-tight text-cinema-text md:text-[21px]">
+                      {c.title}
+                    </span>
+                    <span className="mt-1 block font-mono text-[15.5px] uppercase tracking-[0.06em] text-cinema-gold">
+                      {c.issuer} · {c.year}
+                    </span>
+                  </span>
+                  <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-[16.5px] font-medium text-cinema-muted transition-colors group-hover:text-cinema-text">
+                    Verify <ExternalLink className="h-4 w-4" />
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

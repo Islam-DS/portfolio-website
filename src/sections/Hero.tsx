@@ -10,6 +10,7 @@ import { CountUpNumber } from "@/components/effects/CountUpNumber";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { fadeInUp, viewportOnce } from "@/lib/motion";
 import { siteConfig } from "@/data/site";
+import { publications } from "@/data/publications";
 import { BookOpen, Download, Mail } from "lucide-react";
 
 export function Hero() {
@@ -278,11 +279,11 @@ export function Hero() {
 
           <div className="flex items-center gap-10">
             <div>
-              <CountUpNumber value={3} className="font-display text-[40.5px] font-bold text-cinema-text" />
+              <CountUpNumber value={publications.length} className="font-display text-[40.5px] font-bold text-cinema-text" />
               <p className="mt-1 text-[21.6px] text-cinema-muted">Publications</p>
             </div>
             <div>
-              <p className="font-display text-[40.5px] font-bold text-cinema-text">3.82</p>
+              <p className="font-display text-[40.5px] font-bold text-cinema-text">3.85</p>
               <p className="mt-1 text-[21.6px] text-cinema-muted">GPA / 4.00</p>
             </div>
           </div>

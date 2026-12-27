@@ -10,7 +10,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   retractionbench: {
     title: "RetractionBench: Superseded-Evidence Handling in Medical RAG",
     description:
-      "Tests whether retrieval-augmented LLMs handle retracted medical evidence: 28 items screened from 71,540 records, 900 responses (3 models × 4 conditions × 3 seeds), blind hand labels, and pre-registered analyses. Even with the retraction notice in context, answers cited the retracted source in 166 of 209 responses (79%), and only 40 of 100 hand-labelled answers were correct.",
+      "Tests whether retrieval-augmented LLMs handle retracted medical evidence: 28 items screened from 71,540 records, 900 responses (3 models × 4 conditions × 3 seeds), blind hand labels, and pre-registered analyses. Even with the retraction notice in context, answers cited the retracted source in 166 of 209 responses (79%), and only 40 of 100 hand-labelled answers were correct. The retraction record itself has gaps: PubMed lacked the retraction tag for 27 of 364 Retraction Watch retractions (7.4%). The article is under review at Insights: the UKSG journal.",
     tags: ["LLM Evaluation", "RAG", "Research Integrity"],
     language: "Python",
     image: "/images/projects/retractionbench-failure-cascade.png",
@@ -21,7 +21,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
   "Med_AI-bias-audit": {
     title: "Subgroup Bias & Failure-Mode Audit of a Chest X-ray Classifier",
     description:
-      "Trained a ConvNeXt-Tiny multi-label classifier on NIH ChestX-ray14, then audited where it fails rather than stopping at overall accuracy. It found 14 reliable, statistically significant subgroup AUROC gaps across sex, age, and imaging view (e.g. Pneumothorax: 0.831 AUROC on PA view vs 0.680 on AP, p=0.002), with Equalized Odds fairness gaps, post-hoc calibration (temperature scaling), and Captum saliency maps explaining why. Archived on Zenodo (DOI 10.5281/zenodo.21753602).",
+      "Trained a ConvNeXt-Tiny multi-label classifier on NIH ChestX-ray14, then audited where it fails rather than stopping at overall accuracy. It found 14 subgroup AUROC gaps with p < 0.05 across sex, age, and imaging view, before correction for multiple testing (e.g. Pneumothorax: 0.831 AUROC on standard PA X-rays vs 0.680 on bedside AP X-rays, p = 0.002), with Equalized Odds fairness gaps, post-hoc calibration (temperature scaling), and Captum saliency maps explaining why. Archived on Zenodo (DOI 10.5281/zenodo.21753602).",
     tags: ["Fairness Audit", "Explainable AI", "Chest X-ray"],
     language: "Python",
     featured: true,
@@ -37,25 +37,26 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     ],
   },
   "pediatric-appendicitis-multimodal-ai": {
-    title: "Pediatric Appendicitis: Multimodal AI and Label Circularity",
+    title: "Pediatric Appendicitis: Multimodal AI and Label Leakage",
     description:
-      "A model that fuses ultrasound images (BiomedCLIP embeddings) with clinical and laboratory data on the public Regensburg pediatric appendicitis dataset reached a pooled AUC of 0.894, significantly above image-only (0.789) and clinical-only (0.855) models. Radiologist-recorded findings looked even better (0.935), but the dataset labels some patients using appendix diameter, one of those same findings. Without it, that model dropped to 0.790 while the multimodal model held at 0.890. A second leak sits in the images: 137 of 578 patients have caliper measurements burned into their ultrasound. Preprint on medRxiv, with Ainur Yerkos and Zholdas Buribayev.",
-    tags: ["Multimodal AI", "Benchmark Validity", "Pediatric Ultrasound"],
+      "Does a model diagnose appendicitis in children better when it weighs ultrasound images and clinical data together? On 578 children (1,721 images) from the public Regensburg dataset, with the clinical scores that helped create the labels removed and the measurements printed on the images erased, the multimodal model reached AUC 0.886 in repeated cross-validation (0.864 for the prespecified first model), above clinical data alone (0.850) and images alone (0.798). On 116 held-out patients it reached 0.851, where the gain over clinical data was not significant. The near-perfect scores reported earlier on this benchmark need a second look: for children managed without surgery, the label was derived from appendix diameter, which is also a model input. Without it, a radiologist-findings model fell from 0.928 to 0.784. Version 2 of the medRxiv preprint, with Ainur Yerkos and Zholdas Buribayev; the manuscript is under review.",
+    tags: ["Multimodal AI", "Label Leakage", "Pediatric Ultrasound"],
     language: "Jupyter Notebook",
-    image: "/images/projects/pediatric-appendicitis-circularity.png",
+    image: "/images/projects/pediatric-appendicitis-v2-auc.png",
     imageAlt:
-      "Diagram of the label rule for conservatively managed patients: appendix diameter feeds the radiologist-findings model, whose AUC falls from 0.934 to 0.790 when it is removed, while removing the Alvarado and PAS scores moves the multimodal AUC only from 0.894 to 0.890",
-    stat: "0.894 Pooled AUC, Multimodal",
+      "Forest plot of AUC with 95% intervals after removing the label-rule variables: multimodal 0.886 in cross-validation (578 children) and 0.851 on 116 held-out patients, against clinical-only 0.850 and 0.831, image-only 0.798 and 0.743, and radiologist findings without appendix diameter 0.784 and 0.843",
+    stat: "0.886 AUC, Images + Clinical",
   },
   "brca-singlecell-pam50": {
-    title: "Single-Cell Breast Cancer PAM50 Subtype Classifier",
+    title: "Subtype or Patient? Auditing PAM50 Prediction from Single Cells",
     description:
-      "Predicts clinically important breast cancer molecular subtypes (Luminal A/B, HER2-enriched, Basal-like) from single-cell gene expression using a public epithelial cell atlas and an interpretable multiclass logistic regression model.",
-    tags: ["Oncology AI", "Single-Cell", "Interpretable ML"],
+      "A classifier reads one breast cancer cell's gene expression and names its PAM50 subtype with 92% balanced accuracy on a random split of cells. This audit asks whether that number can be trusted. With subtype labels shuffled between tumours, so that they carry no biology, the same model still scores 0.82, because it can tell which of 111 tumours a cell came from (95% accuracy). Split by patient, the shuffled score falls to chance (0.25) and the honest score is 0.77 per tumour (39,070 cells, 110 patients, 8 studies). Removing the 50 PAM50 genes leaves that score unchanged, and averaging each tumour first works as well as or better than single-cell prediction.",
+    tags: ["Data Leakage Audit", "Single-Cell", "Breast Cancer"],
     language: "Jupyter Notebook",
-    image: "/images/projects/brca-pam50-umap.png",
-    imageAlt: "UMAP projection of single-cell breast cancer data colored by predicted PAM50 molecular subtype",
-    stat: "4 Molecular Subtypes Classified",
+    image: "/images/projects/brca-pam50-shortcut-audit.png",
+    imageAlt:
+      "Bar and dot charts: the same model scores 0.92 per cell on a random cell split but 0.65 on a patient-level split, and with labels shuffled between tumours it still scores 0.82 on the cell split against 0.25, chance level, on the patient split",
+    stat: "0.82 Accuracy on Shuffled Labels",
   },
   "EduMind-Sentinel": {
     title: "EduMind Sentinel",
@@ -153,13 +154,13 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     stat: "Pre-Registered Null Result",
   },
   "nematic-orientation-histopathology": {
-    title: "From Equivariance to Nematic Order in Histopathology",
+    title: "Context-Matched Rotation-Equivariant Networks for Gland Orientation",
     description:
-      "A D8-equivariant network trained to predict glandular orientation in histopathology as a rank-2 nematic (Q-tensor) field, tested against a prospectively frozen evaluation protocol. Reports a negative/inconclusive result: the anatomical reference was not recovered, a finding that held up across five random seeds, a patient-disjoint split, five rotation-consistency metrics, and an external cross-dataset evaluation. A related manuscript has been submitted to Machine Vision and Applications (Springer Nature).",
-    tags: ["Equivariant Networks", "Computational Pathology", "Negative Result"],
+      "Gland orientation in histopathology is an axis, not a direction, so the network's output is typed as a rank-2 nematic (Q-tensor) field and judged against criteria fixed before training. A compact D8-equivariant network with a 21 px receptive field did not learn gland orientation (pre-registered, 5 seeds), because the median gland is about 180 px long. A context-matched model with a 218 px receptive field met all three criteria in all five seeds, again on a patient-disjoint split, and at image level on the external CRAG dataset in two of three seeds. An ImageNet-pretrained ResNet-18 was at least as accurate; the equivariant model's real advantages are rotation consistency (2.7° median change after a 90° rotation, against about 10° for ResNet-18) and about 80× fewer parameters. Submitted to Machine Vision and Applications (Springer Nature).",
+    tags: ["Equivariant Networks", "Computational Pathology", "Pre-Registered"],
     language: "Python",
     image: "/images/projects/nematic-pipeline-figure1.png",
     imageAlt: "Pipeline diagram from H&E histology image through gland segmentation, principal orientation, rank-2 tensor target, and D8-equivariant CNN, to predicted tensor and validation",
-    stat: "Negative Result, Held Across 5 Seeds",
+    stat: "2.7° Change After a 90° Rotation",
   },
 };

@@ -11,31 +11,40 @@ const COVERS = [
   { bg: "#1E3A38", spine: "#132826" },
   { bg: "#4A2424", spine: "#321717" },
   { bg: "#22304A", spine: "#151F31" },
+  { bg: "#43361F", spine: "#2D2414" },
 ];
 
 function citationFor(pub: Publication) {
   const pages = pub.pages ? `, pp. ${pub.pages}` : "";
-  return `${pub.authors} (${pub.year}). ${pub.title}. ${pub.venue}${pages}. https://doi.org/${pub.doi}`;
+  const venue = pub.venue.split(" · ")[0];
+  const doi = pub.doi ? ` https://doi.org/${pub.doi}` : "";
+  return `${pub.authors} (${pub.year}). ${pub.title}. ${venue}${pages}.${doi}`;
 }
 
 /** BibTeX for reference managers: @inproceedings for conference papers,
- * @misc (with the server as publisher) for preprints. */
+ * @article for journal papers, @misc (with the server as publisher) for
+ * preprints. A paper still in press gets a note instead of a year. */
 function bibtexFor(pub: Publication) {
   const surname = pub.authors.split(",")[0].trim().split(/\s+/).pop()!.toLowerCase();
   const word = pub.title.toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/).find((w) => w.length > 3) ?? "paper";
-  const key = `${surname}${pub.year}${word}`;
-  const isConf = (pub.type ?? "Conference Paper") === "Conference Paper";
+  const type = pub.type ?? "Conference Paper";
+  const hasYear = /^\d{4}$/.test(pub.year);
+  const key = `${surname}${hasYear ? pub.year : ""}${word}`;
+  const entry = type === "Conference Paper" ? "inproceedings" : type === "Journal Article" ? "article" : "misc";
+  const venueField = entry === "inproceedings" ? "booktitle" : entry === "article" ? "journal" : "publisher";
   const fields: [string, string][] = [
     ["title", `{${pub.title}}`],
     ["author", pub.authors.split(",").map((a) => a.trim()).join(" and ")],
-    [isConf ? "booktitle" : "publisher", pub.venue.split(" · ")[0]],
-    ["year", pub.year],
+    [venueField, pub.venue.split(" · ")[0]],
   ];
+  if (hasYear) fields.push(["year", pub.year]);
   if (pub.pages) fields.push(["pages", pub.pages.replace("–", "--")]);
-  if (!isConf) fields.push(["note", "Preprint"]);
-  fields.push(["doi", pub.doi], ["url", pub.link]);
+  if (type === "Preprint") fields.push(["note", "Preprint"]);
+  if (!hasYear) fields.push(["note", pub.year]);
+  if (pub.doi) fields.push(["doi", pub.doi]);
+  if (pub.link) fields.push(["url", pub.link]);
   const body = fields.map(([k, v]) => `  ${k} = {${v}}`).join(",\n");
-  return `@${isConf ? "inproceedings" : "misc"}{${key},\n${body}\n}`;
+  return `@${entry}{${key},\n${body}\n}`;
 }
 
 /** Wraps every verbatim occurrence of a highlight phrase in a <mark>. */
@@ -113,18 +122,22 @@ function CiteBlock({ pub }: { pub: Publication }) {
           {copied === "bibtex" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied === "bibtex" ? "Copied!" : "BibTeX"}
         </button>
-        <a
-          href={pub.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-[17.5px] font-semibold text-cinema-text transition-colors hover:bg-black/5"
-        >
-          View paper <ExternalLink className="h-4 w-4" />
-        </a>
+        {pub.link && (
+          <a
+            href={pub.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-[17.5px] font-semibold text-cinema-text transition-colors hover:bg-black/5"
+          >
+            View paper <ExternalLink className="h-4 w-4" />
+          </a>
+        )}
       </div>
-      <div className="mt-5">
-        <PublicationDoi doi={pub.doi} link={pub.link} />
-      </div>
+      {pub.doi && pub.link && (
+        <div className="mt-5">
+          <PublicationDoi doi={pub.doi} link={pub.link} />
+        </div>
+      )}
     </div>
   );
 }
@@ -204,7 +217,13 @@ export function PublicationBook({ pub, index }: { pub: Publication; index: numbe
                 {pub.venue}
                 {pub.pages && <> · pp. {pub.pages}</>}
               </p>
-              <DoiBarcode doi={pub.doi} />
+              {pub.doi ? (
+                <DoiBarcode doi={pub.doi} />
+              ) : (
+                <span className="shrink-0 rounded-full border border-white/40 px-4 py-1.5 font-mono text-[15px] uppercase tracking-[0.1em] text-white/85">
+                  Accepted
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -225,7 +244,11 @@ export function PublicationBook({ pub, index }: { pub: Publication; index: numbe
       {/* Right page */}
       <article
         className={`relative flex flex-col rounded-b-[22px] bg-[#FDFAF2] p-8 shadow-cinema md:p-12 lg:col-start-2 lg:rounded-l-md lg:rounded-r-[22px] xl:p-14 ${
-          expanded ? "lg:min-h-[860px] xl:min-h-[820px]" : "lg:h-[860px] xl:h-[820px]"
+          !pub.abstract
+            ? "lg:min-h-[700px]"
+            : expanded
+              ? "lg:min-h-[860px] xl:min-h-[820px]"
+              : "lg:h-[860px] xl:h-[820px]"
         }`}
       >
         {/* Below lg the cover sits directly above this page and already shows
@@ -274,9 +297,16 @@ export function PublicationBook({ pub, index }: { pub: Publication; index: numbe
           </div>
         )}
 
+        {!pub.abstract && pub.note && (
+          <div className="shrink-0">
+            <p className="font-mono text-[15px] uppercase tracking-[0.12em] text-cinema-gold">Status</p>
+            <p className="mt-3 text-[21.6px] leading-relaxed text-cinema-soft">{pub.note}</p>
+          </div>
+        )}
+
         <p
           className={`shrink-0 text-[18.5px] text-cinema-muted ${
-            pub.abstract ? "mt-6 border-t border-black/10 pt-5" : "lg:mt-auto lg:border-t lg:border-black/10 lg:pt-5"
+            pub.abstract ? "mt-6 border-t border-black/10 pt-5" : "mt-6 lg:mt-auto lg:border-t lg:border-black/10 lg:pt-5"
           }`}
         >
           {pub.tags.join(" · ")}

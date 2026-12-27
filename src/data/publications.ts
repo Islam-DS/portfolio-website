@@ -5,8 +5,11 @@ export interface Publication {
   year: string;
   abstract?: string;
   tags: string[];
-  doi: string;
-  link: string;
+  /** Missing until the publisher assigns one (accepted, in press). */
+  doi?: string;
+  link?: string;
+  /** Short status line shown when there is no abstract yet. */
+  note?: string;
   /** Defaults to "Conference Paper" for existing entries if omitted. */
   type?: "Conference Paper" | "Preprint" | "Journal Article";
   /** Page range from the publisher's record (Crossref). */
@@ -32,23 +35,35 @@ export const publications: Publication[] = [
   },
   {
     title:
+      "A Hybrid Method for Detecting Falsified Telemetry in Traffic Digital Twins: Adversarial Evaluation and Low-Cost Hardware Validation",
+    authors: "Al Jabid, Md. Mahbubul Islam, S. Makilenov, Nadezhda Kunicina",
+    venue:
+      "Inventions (MDPI) · Special Issue “Engineering a Secure Tomorrow: Advancements in Cybersecurity”",
+    year: "In press",
+    type: "Journal Article",
+    note: "Accepted for publication. The online version is forthcoming. I am a co-corresponding author.",
+    tags: ["Cybersecurity", "Digital Twins", "Adversarial Evaluation"],
+    highlights: ["Detecting Falsified Telemetry", "Adversarial Evaluation", "Low-Cost Hardware Validation"],
+  },
+  {
+    title:
       "Multimodal Ultrasound and Clinical Data for Pediatric Appendicitis: Evaluating Label-Construction Circularity in the Regensburg Benchmark",
     authors: "Md. Mahbubul Islam, Ainur Yerkos, Zholdas Buribayev",
-    venue: "medRxiv",
+    venue: "medRxiv · version 2, December 2026",
     year: "2026",
     abstract:
-      // Verbatim excerpt of the medRxiv abstract; "…" marks omitted sentences.
-      "On the public Regensburg Pediatric Appendicitis Dataset, several recent studies report near-ceiling diagnostic performance using radiologist-interpreted ultrasound findings as tabular model inputs, without processing the underlying images. This raises a question worth answering carefully: how much of that performance reflects genuine diagnostic information, and how much reflects the way this dataset’s outcome labels were constructed? … The multimodal model (pooled AUC 0.894) showed significantly higher discrimination than the backbone-matched image-only (0.789, p < 0.0001) and clinical-only (0.855, p < 0.0001) models. … We then found that the dataset’s own rule for labeling non-surgically-managed patients uses appendix diameter - one of the radiologist-findings predictors - and, separately, the Alvarado and Pediatric Appendicitis Scores - both retained as clinical/multimodal predictors. Removing appendix diameter dropped the radiologist-findings AUC to 0.790; removing the two scores from the multimodal model changed its AUC only marginally, from 0.894 to 0.890, a difference not statistically distinguishable from no change (p = 0.25). Comparing these two corrected models directly, the multimodal model remained significantly higher (0.890 vs. 0.790, p = 6.2 × 10−6). A supplementary check found that 137 of 578 patients (24%) have ultrasound images containing burned-in caliper measurements; on a matched comparison holding the patient set fixed, excluding these images significantly reduced both the image-only and multimodal models’ AUC, indicating a second, image-level information pathway that our design cannot fully attribute to on-screen numeric values versus other differences between marked and unmarked views. …",
+      // Verbatim abstract of medRxiv version 2 (20 Dec 2026).
+      "Doctors rarely diagnose appendicitis in a child from a single source of evidence. We asked whether a computer model, too, does better when it weighs ultrasound images and clinical data together, and whether the near-perfect results already reported on the same public benchmark can be trusted. Using 1721 images from 578 children in the Regensburg Pediatric Appendicitis Dataset, we built a multimodal model that needs no radiologists’ findings. We removed the clinical scores that had helped to create the labels and erased the measurements printed on the images. In repeated cross-validation, our first model reached an area under the ROC curve (AUC) of 0.864. A stronger version, developed post hoc, reached 0.886, higher than clinical data (0.850, p = 4.0 × 10⁻⁵) or images alone (0.798, p = 4.0 × 10⁻⁹). On 116 held-out patients it reached 0.851, where the gain over clinical data was not significant. The higher scores in earlier work need a second look. For children managed without surgery, the label was itself derived from appendix diameter, which is then given to the model as an input: a form of label leakage. Without diameter, a model of radiologist findings fell from 0.928 to 0.784, and the loss was more than twice as large where the rule had made the label as where histology had. Images and clinical data are stronger together than apart, but confirmation in other hospitals is still needed.",
     tags: ["Multimodal AI", "Pediatric Ultrasound", "Benchmark Validity"],
     doi: "10.64898/2026.09.30.26364432",
     link: "https://doi.org/10.64898/2026.09.30.26364432",
     type: "Preprint",
     highlights: [
       "Label-Construction Circularity",
-      "near-ceiling diagnostic performance",
-      "pooled AUC 0.894",
-      "uses appendix diameter",
-      "137 of 578 patients (24%)",
+      "needs no radiologists’ findings",
+      "reached 0.886",
+      "a form of label leakage",
+      "fell from 0.928 to 0.784",
     ],
   },
   {
@@ -70,5 +85,31 @@ export const publications: Publication[] = [
       "machine learning and deep learning",
       "lung, breast, and kidney cancer",
     ],
+  },
+];
+
+/** Submitted manuscripts, kept apart from the publications above because
+ * none has been accepted yet. Order and wording follow the CV. */
+export const underReview: { title: string; authors: string; venue: string; status: string; code?: string }[] = [
+  {
+    title: "Stretching Limited Budgets for Safe Drinking Water: Adaptive Arsenic Testing of Tube Wells in Bangladesh",
+    authors: "Md. Mahbubul Islam, Ainur Yerkos, Nadezhda Kunicina",
+    venue: "Sustainability (MDPI)",
+    status: "Under review · submitted 3 Dec 2026",
+    code: "https://github.com/Islam-DS/arsenic-adaptive-testing",
+  },
+  {
+    title: "Context-Matched Rotation-Equivariant Networks for Dense Gland-Orientation Estimation in Histopathology Images",
+    authors: "Md. Mahbubul Islam",
+    venue: "Machine Vision and Applications (Springer Nature)",
+    status: "With the editor · submitted 9 Dec 2026",
+    code: "https://github.com/Islam-DS/nematic-orientation-histopathology",
+  },
+  {
+    title: "Can Machines Tell That a Paper Has Been Retracted? PubMed as a Test Case, and Why It Matters for AI Evidence Tools",
+    authors: "Md. Mahbubul Islam",
+    venue: "Insights: the UKSG journal",
+    status: "Under review",
+    code: "https://github.com/Islam-DS/retractionbench",
   },
 ];

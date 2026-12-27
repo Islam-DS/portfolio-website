@@ -2,6 +2,7 @@ import { getGitHubProjects } from "@/lib/github";
 import { SectionWrapper } from "@/components/effects/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
+import { skills } from "@/data/site";
 
 /**
  * A deliberately curated subset, not "every repo with the portfolio topic" —
@@ -40,6 +41,21 @@ export async function Projects() {
       </div>
 
       <ProjectsSection projects={featured} />
+
+      {/* The methods and tools behind these projects, grouped as in the CV */}
+      <div className="cinema-container-full mt-20">
+        <p className="section-label">Methods &amp; tools</p>
+        <dl className="mt-6 border-t border-black/10">
+          {skills.map((s) => (
+            <div key={s.group} className="grid grid-cols-1 gap-1.5 border-b border-black/10 py-4 md:grid-cols-12 md:gap-8">
+              <dt className="font-display text-[20px] font-bold leading-snug tracking-tight text-cinema-text md:col-span-3 md:text-[21px]">
+                {s.group}
+              </dt>
+              <dd className="text-[18.5px] leading-snug text-cinema-muted md:col-span-9">{s.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </SectionWrapper>
   );
 }

@@ -46,6 +46,30 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+/** Technical skills, grouped as in the CV. */
+export const skills = [
+  {
+    group: "Trustworthy ML",
+    items: "Bias & fairness audits · calibration · explainability (Captum) · label-leakage checks · pre-registration · LLM/RAG evaluation",
+  },
+  {
+    group: "ML & statistics",
+    items: "PyTorch · Hugging Face · multimodal & federated learning · equivariant CNNs · GNNs · Bayesian inference · Gaussian processes · survival analysis",
+  },
+  {
+    group: "Bioinformatics",
+    items: "DNA methylation (450K/EPIC) · biomarker discovery · RNA-seq · multi-omics deconvolution · spatial TME analysis",
+  },
+  {
+    group: "Tools",
+    items: "Python · R (Bioconductor, tidyverse, Shiny) · R package development · Git · Docker · Linux",
+  },
+  {
+    group: "Data",
+    items: "TCGA · CPTAC · GEO · NIH ChestX-ray14 · PubMed · ILOSTAT · UN DESA",
+  },
+];
+
 export const focusAreas = [
   "Trustworthy Machine Learning",
   "LLM Evaluation",

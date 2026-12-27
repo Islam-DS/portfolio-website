@@ -10,19 +10,19 @@ const AREAS = [
     icon: ShieldCheck,
     title: "Trustworthy evaluation",
     evidence:
-      "Subgroup bias audits, label-construction circularity, and pre-registered studies reported even when the result is null.",
+      "Subgroup bias audits, label leakage in a medical benchmark, patient shortcuts in single-cell models, and pre-registered studies reported even when the result is null.",
   },
   {
     icon: MessageSquareText,
     title: "LLMs & retrieval-augmented generation",
     evidence:
-      "RetractionBench: medical RAG answers cited the retracted source in 79% of responses even with the retraction notice in context.",
+      "RetractionBench: medical RAG answers cited the retracted source in 79% of responses even with the retraction notice in context, and PubMed lacked the retraction tag for 7.4% of the retractions checked.",
   },
   {
     icon: Activity,
     title: "Health, genomic & signal data",
     evidence:
-      "Ultrasound + clinical fusion for pediatric appendicitis (pooled AUC 0.894) and the label leak behind its benchmark, EEG cognitive-state sensing, federated learning (IEEE AIEEE 2026), DNA-methylation age, and a review of 960 deconvolution studies.",
+      "Ultrasound + clinical fusion for pediatric appendicitis (AUC 0.886) and the label leak behind its benchmark, EEG cognitive-state sensing, federated learning (IEEE AIEEE 2026), DNA-methylation age, and a review of 960 deconvolution studies.",
   },
   {
     icon: Globe2,
@@ -39,7 +39,7 @@ const ONGOING = [
     title: "When does combining RNA and DNA methylation improve cell-type deconvolution?",
     since: "In progress",
     detail:
-      "Every tumour sample is a mix of cancer, immune and stromal cells, and that mix shapes prognosis. It can be read from a sample's gene expression or from its DNA methylation, and more and more studies now measure both. So it seems obvious that two views should beat one. But should they? Two omics can disagree, and they can also be wrong in the same way. I am building GateDecon, a model that decides for each sample and each cell type how much to trust each omic, to find out when combining them truly helps and when it cannot.",
+      "Every tumour sample is a mix of cancer, immune and stromal cells, and that mix shapes prognosis. It can be read from a sample's gene expression or from its DNA methylation, and more and more studies now measure both. So it seems obvious that two views should beat one. But should they? Two omics can disagree, and they can also be wrong in the same way. I am building GateDecon, a small neural network that decides for each sample and each cell type how much to trust each omic, to find out when combining them truly helps and when it cannot.",
   },
   {
     title: "EVOFLUx-based epigenetic cancer evolution & prognostic biomarker development",
@@ -55,7 +55,7 @@ const ONGOING = [
   },
 ];
 
-const FACTS = ["BSc Data Science · Al-Farabi KazNU", "GPA 3.82 / 4.00", "IELTS 7.0", "Graduating June 2027", "Seeking MSc research positions"];
+const FACTS = ["BSc Data Science · Al-Farabi KazNU", "GPA 3.85 / 4.00", "IELTS 7.0", "Graduating June 2027", "Seeking MSc research positions"];
 
 /**
  * A short research statement for academic readers, placed straight after

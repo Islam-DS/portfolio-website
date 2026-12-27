@@ -6,7 +6,7 @@ export const alt = "Md. Mahbubul Islam: Data Science and trustworthy machine lea
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const FACTS = ["BSc Data Science · Al-Farabi KazNU", "GPA 3.82 / 4.00", "3 publications", "IELTS 7.0"];
+const FACTS = ["BSc Data Science · Al-Farabi KazNU", "GPA 3.85 / 4.00", "4 publications", "IELTS 7.0"];
 
 export default function OpengraphImage() {
   return new ImageResponse(

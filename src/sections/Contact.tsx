@@ -17,8 +17,8 @@ const DETAILS = [
   { label: "Graduating", value: "June 2027" },
   { label: "Based in", value: "Almaty, Kazakhstan (UTC+5)" },
   { label: "Research focus", value: "Trustworthy ML · Health & EEG data · LLM evaluation" },
-  { label: "Languages", value: "Bengali (native) · English (C1) · Hindi (spoken C2) · Urdu (spoken C1) · Russian, Kazakh (A1)" },
-  { label: "IELTS", value: "7.0 overall (L 6.5 · R 6.5 · W 7.0 · S 7.0)" },
+  { label: "Languages", value: "Bengali (native) · English (C1, MOI certificate) · Hindi (spoken C2) · Urdu (spoken C1) · Russian, Kazakh (A1)" },
+  { label: "IELTS Academic", value: "7.0 overall, Nov 2026 (L 6.5 · R 6.5 · W 7.0 · S 7.0)" },
 ];
 
 /**

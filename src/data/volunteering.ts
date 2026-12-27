@@ -42,7 +42,7 @@ export const volunteering: VolunteerItem[] = [
     endYear: "Now",
     location: "Dhaka",
     summary:
-      "I have been part of the Red Crescent at Government Laboratory High School since 2017: first as Parade Commander and Unit In-Charge of the school's Red Crescent team (2017–2020), then as a senior committee member of the same team (2020–2025), and now on the advisor panel of its alumni association, LRCAA. With the other advisors, I guide the juniors and help them run the organisation in a proper, organised way. Our work focuses on three things: first aid training for every student in the school, blood donation drives across Dhaka and beyond, and fundraising for emergency cases. As Parade Commander, I led the national annual parade and received a prestigious award from the City Mayor for my leadership, and I spent two hours each week training and mentoring junior members. I am also a certified Search and Rescue (SAR) professional, trained through the Bangladesh Red Crescent Society and the American Red Cross.",
+      "I have been part of the Red Crescent at Government Laboratory High School since 2017: first as Parade Commander and Unit In-Charge of the school's Red Crescent team (2017–2020), then as a senior committee member of the same team (2020–2025), and now on the advisor panel of its alumni association, LRCAA. With the other advisors, I guide the juniors and help them run the organisation in a proper, organised way. Our work focuses on three things: first aid training for every student in the school, blood donation drives across Dhaka and beyond, and fundraising for emergency cases. As Parade Commander, I led the national annual parade and received a prestigious award from the City Mayor for my leadership, and I spent two hours each week training and mentoring junior members. I am also trained in Search and Rescue (SAR), through the Bangladesh Red Crescent Society and the American Red Cross.",
     emphasis: [
       "Parade Commander and Unit In-Charge",
       "senior committee member",
@@ -54,7 +54,7 @@ export const volunteering: VolunteerItem[] = [
       "received a prestigious award",
       "City Mayor",
       "two hours each week",
-      "certified Search and Rescue (SAR) professional",
+      "trained in Search and Rescue (SAR)",
     ],
     photos: [
       {
